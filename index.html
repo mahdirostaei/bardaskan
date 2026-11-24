@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="حوضچه‌ها"><meta name="theme-color" content="#0f6e56">
+<title>بازدید میدانی حوضچه شیرآلات – بردسکن</title>
+<style>
+:root{--bg:#f6f5f1;--cd:#fff;--tx:#1d2428;--mu:#6a747a;--bd:#dcdad2;--ac:#0f6e56;--ac2:#e1f5ee;--ok:#2e7d32;--pt:#d98a00;--ms:#c0392b;--nw:#8a9399;--chg:#fff1c9}
+@media(prefers-color-scheme:dark){:root{--bg:#161a1c;--cd:#20262a;--tx:#e8ecee;--mu:#9aa5ab;--bd:#343c41;--ac:#4cc3a2;--ac2:#17342c;--ok:#66bb6a;--pt:#f0a830;--ms:#ef6a5b;--nw:#7b868c;--chg:#3b3317}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx);font-size:15px;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+header{padding:10px 12px 6px;background:var(--cd);border-bottom:1px solid var(--bd)}
+h1{font-size:16px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
+.bar{height:8px;border-radius:4px;background:var(--bd);overflow:hidden;display:flex}.bar i{display:block;height:100%}
+.sub{font-size:12px;color:var(--mu);margin-top:4px;display:flex;justify-content:space-between}
+nav{display:flex;background:var(--cd);border-bottom:1px solid var(--bd)}
+nav button{flex:1;padding:11px 0;border:0;background:none;color:var(--mu);font:inherit;border-bottom:3px solid transparent}
+nav button.on{color:var(--ac);border-color:var(--ac);font-weight:700}
+main{flex:1;overflow:auto;position:relative;padding-bottom:env(safe-area-inset-bottom,0px)}
+.pane{display:none;height:100%}.pane.on{display:block}
+.tools{position:sticky;top:0;background:var(--bg);padding:8px 10px;z-index:2}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:9px 10px;width:100%}
+input:focus,textarea:focus{outline:2px solid var(--ac)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}
+.chip{white-space:nowrap;padding:6px 11px;border:1px solid var(--bd);border-radius:16px;background:var(--cd);color:var(--tx);font:inherit;font-size:13px}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.row{display:flex;align-items:center;gap:10px;padding:11px 12px;margin:0 10px 8px;background:var(--cd);border:1px solid var(--bd);border-radius:10px;cursor:pointer}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.s-ok{--c:var(--ok)}.s-part{--c:var(--pt)}.s-miss{--c:var(--ms)}.s-new{--c:var(--nw)}
+.dot,.tag{background:var(--c)}.tag{color:#fff;font-size:11px;padding:2px 8px;border-radius:10px}
+.row b{font-size:15px}.row small{color:var(--mu);display:block;font-size:12px;margin-top:2px}.row .sp{flex:1}
+#cv{width:100%;height:100%;display:block;touch-action:none;background:var(--bg)}
+.mapbtn{position:absolute;top:10px;inset-inline-start:10px;z-index:3;display:flex;flex-direction:column;gap:6px}
+.mapbtn button,.btn{font:inherit;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:8px;padding:9px 13px}
+.btn.p{background:var(--ac);color:#fff;border-color:var(--ac)}.btn.d{color:var(--ms)}
+.legend{position:absolute;bottom:10px;inset-inline-end:10px;background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:6px 9px;font-size:12px;line-height:1.8}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;background:var(--c)}
+.pad{padding:12px}.pad h3{margin:16px 0 6px;font-size:14px}.pad p{color:var(--mu);font-size:13px;line-height:1.9;margin:4px 0 8px}
+.pad .btn{display:block;width:100%;margin-bottom:8px;text-align:center}
+#sheet{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#sheet.on{display:flex}
+.sh{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--cd);border-bottom:1px solid var(--bd)}
+.sh h2{flex:1;margin:0;font-size:16px}
+.body{flex:1;overflow:auto;padding:12px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.card h4{margin:0 0 8px;font-size:13px;color:var(--mu)}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}
+.chg{background:var(--chg)!important;border-color:var(--pt)!important}
+.empty{border-style:dashed}
+.warn{background:var(--chg);border:1px solid var(--pt);border-radius:8px;padding:7px 10px;font-size:13px;margin-bottom:10px}
+.ft{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--cd);border-top:1px solid var(--bd)}
+.ft .btn{flex:1;padding:12px 6px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;opacity:0;transition:.25s;z-index:20;pointer-events:none}
+#toast.on{opacity:.95}
+
+header{background:linear-gradient(135deg,#0b5a47,#1d9a7c);color:#fff;border:0;padding-top:12px}
+header h1{font-size:17px}header .bar{background:rgba(0,0,0,.25);height:9px}header .sub{color:#e6fff6}
+.s-del{--c:#555}.row{border-inline-start:6px solid var(--c);box-shadow:0 1px 4px rgba(0,0,0,.07);animation:in .25s both}
+.row:active,.btn:active,.chip:active{transform:scale(.97)}.row,.btn,.chip{transition:transform .12s}
+.card{box-shadow:0 1px 4px rgba(0,0,0,.06)}.btn.p{background:linear-gradient(135deg,#0f6e56,#1d9a7c);border:0}
+input,select,textarea{font-size:16px}.chip.on{box-shadow:0 2px 6px rgba(15,110,86,.35)}
+#sheet.on{animation:up .22s ease}@keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+nav button.on{background:var(--ac2)}.mapbtn button{width:42px;height:42px;padding:0;font-size:18px;box-shadow:0 1px 5px rgba(0,0,0,.2)}
+#rpt{display:none}
+@media print{@page{size:A4 landscape;margin:11mm}
+html,body{height:auto!important;display:block!important;background:#fff!important;color:#111!important;padding:0!important}
+body>*:not(#rpt){display:none!important}
+#rpt{display:block;font-size:11px;direction:rtl;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#rpt h1{font-size:21px;margin:0 0 4px;color:#0f6e56}#rpt .meta{color:#555;margin:0 0 12px}
+.kp{display:flex;gap:10px;margin-bottom:12px}.kp div{flex:1;border:1px solid #ddd;border-top:5px solid var(--c);border-radius:6px;padding:8px;text-align:center;font-size:11px}.kp b{display:block;font-size:22px}
+.mp{width:100%;border:1px solid #ddd;border-radius:6px}.pg{page-break-after:always}
+.tb{width:100%;border-collapse:collapse}.tb th{background:#0f6e56;color:#fff;padding:5px;font-size:10px;text-align:right}.tb td{border-bottom:1px solid #e3e3e3;padding:4px 5px;font-size:10px}
+.tb tr{page-break-inside:avoid}.tb tbody tr:nth-child(even){background:#f4f7f6}
+.cd{border:1px solid #ccc;border-right:6px solid var(--c);border-radius:6px;padding:8px 10px;margin-bottom:8px;page-break-inside:avoid}
+.cd h2{font-size:13px;margin:0 0 6px}.cd p{margin:6px 0 0}.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 12px}.gr small{display:block;color:#777;font-size:9px}.gr b{font-weight:600}
+#rpt .tag{color:#fff;background:var(--c);padding:1px 7px;border-radius:8px;font-size:9px;white-space:nowrap}}
+</style></head><body>
+<header>
+ <h1><span>حوضچه شیرآلات – بردسکن</span><span id="gps" style="font-size:12px;font-weight:400;opacity:.95">GPS: خاموش</span></h1>
+ <div class="bar" id="bar"></div><div class="sub"><span id="cnt"></span><span id="sav"></span></div>
+</header>
+<nav><button data-t="list" class="on">لیست</button><button data-t="map">نقشه</button><button data-t="exp">خروجی / پشتیبان</button></nav>
+<main>
+ <section class="pane on" id="p-list">
+  <div class="tools"><input id="q" type="search" placeholder="جستجو: شماره FID، ابعاد، پیمانکار، توضیحات…">
+   <div class="chips" id="chips"></div></div><div id="list"></div></section>
+ <section class="pane" id="p-map"><canvas id="cv"></canvas>
+  <div class="mapbtn"><button id="zi">＋</button><button id="zo">－</button><button id="zf">⤢</button><button id="zm">◎</button><button id="zl">🗺</button></div>
+  <div class="legend" id="lg"></div></section>
+ <section class="pane" id="p-exp"><div class="pad">
+  <p>اطلاعات به‌صورت خودکار در همین مرورگر ذخیره می‌شود (بدون نیاز به اینترنت). در پایان هر روز بازدید حتماً یک پشتیبان بگیرید.</p>
+  <h3>خروجی‌ها</h3>
+  <button class="btn p" id="xcsv">دانلود CSV کامل (بازشدن در Excel)</button>
+  <button class="btn" id="xgeo">دانلود GeoJSON (برای ArcGIS / QGIS)</button>
+  <button class="btn" id="xbak">دانلود پشتیبان (JSON)</button>
+  <h3>گزارش PDF</h3>
+  <select id="rt"><option value="both">جدول خلاصه + کارت تفصیلی نقاط بازدیدشده</option><option value="tbl">فقط جدول خلاصه</option><option value="card">فقط کارت تفصیلی</option></select>
+  <button class="btn p" id="xpdf" style="margin-top:8px">ساخت گزارش PDF</button>
+  <p>پنجره‌ی چاپ باز می‌شود؛ «ذخیره به‌عنوان PDF» را بزنید. در آیفون/آیپد: در پیش‌نمایش چاپ با دو انگشت روی صفحه زوم‌اوت کنید، سپس دکمه‌ی اشتراک ⬆︎ و «Save to Files».</p>
+  <h3>بازیابی / ادغام</h3>
+  <p>فایل پشتیبان همکار یا روز قبل را وارد کنید؛ تغییرات روی هم ادغام می‌شود.</p>
+  <input type="file" id="imp" accept=".json">
+  <h3>فایل داده (حذف و افزودن)</h3>
+  <p>فایل Excel (xls/xlsx)، CSV یا JSON با ستون‌های FID، POINT_X، POINT_Y (طول و عرض جغرافیایی) و نام ستون‌های فنی مثل dimension و wall_mater. خواندن Excel نیاز به اینترنت دارد؛ بدون اینترنت از Excel به CSV ذخیره کنید.</p>
+  <select id="mode"><option value="append">افزودن به نقاط فعلی</option><option value="replace">جایگزینی (حذف نقاط و تغییرات فعلی)</option></select>
+  <input type="file" id="nf" accept=".csv,.xls,.xlsx,.json,.txt" style="margin-top:8px">
+  <button class="btn d" id="wipe" style="margin-top:8px">حذف کامل همه نقاط</button>
+  <button class="btn" id="rsd">بازگرداندن فایل اولیه (۲۸۵ نقطه‌ی بردسکن)</button>
+  <p>برای حذف فقط یک نقطه: فرم آن نقطه را باز کنید و «حذف این نقطه» را بزنید؛ از فیلتر «حذف‌شده» قابل بازیابی است.</p>
+  <h3>پاک‌سازی</h3>
+  <p>⚠ در Safari آیفون، اگر سایت از صفحه‌ی اصلی اضافه نشده باشد و ۷ روز باز نشود، داده‌های مرورگر ممکن است پاک شود. «Add to Home Screen» را بزنید و پشتیبان بگیرید.</p><button class="btn d" id="clr">حذف همه تغییرات این دستگاه</button>
+ </div></section>
+</main>
+<div id="rpt"></div><div id="sheet"></div><div id="toast"></div>
+<script>
+const D=[[0,57.979609,35.28046,{}],[1,57.978595,35.27552,{}],[2,57.978627,35.275,{}],[3,57.978627,35.273278,{}],[4,57.978627,35.273847,{}],[5,57.978627,35.274428,{}],[6,57.980301,35.266211,{}],[7,57.979991,35.261817,{}],[8,57.97006,35.270935,{}],[9,57.954767,35.251541,{}],[10,57.953783,35.251575,{}],[11,57.95368,35.251579,{}],[12,57.976188,35.275081,{}],[13,57.977498,35.275556,{}],[14,57.977767,35.275548,{}],[15,57.974858,35.275618,{}],[16,57.974867,35.2746,{}],[17,57.980788,35.272636,{}],[18,57.980794,35.272721,{}],[19,57.98067,35.271106,{}],[20,57.980628,35.270553,{}],[21,57.974926,35.272688,{}],[22,57.974925,35.272616,{}],[23,57.974953,35.272149,{}],[24,57.974953,35.27161,{}],[25,57.974948,35.27108,{}],[26,57.974955,35.270538,{}],[27,57.974962,35.27,{}],[28,57.974967,35.269435,{}],[29,57.97497,35.268874,{}],[30,57.974981,35.268168,{}],[31,57.974986,35.267628,{}],[32,57.974985,35.267263,{}],[33,57.980591,35.270011,{}],[34,57.980556,35.269493,{}],[35,57.980471,35.268421,{}],[36,57.980382,35.267333,{}],[37,57.978592,35.26948,{}],[38,57.9786,35.268948,{}],[39,57.978605,35.267871,{}],[40,57.978626,35.267327,{}],[41,57.978621,35.266732,{}],[42,57.97864,35.26619,{}],[43,57.97863,35.265652,{}],[44,57.978657,35.26462,{}],[45,57.974982,35.266882,{}],[46,57.975,35.266253,{}],[47,57.974999,35.265702,{}],[48,57.975008,35.264562,{}],[49,57.975151,35.264473,{}],[50,57.974721,35.264556,{}],[51,57.974618,35.26428,{}],[52,57.970133,35.275766,{}],[53,57.970132,35.275728,{}],[54,57.974426,35.275628,{}],[55,57.971449,35.274752,{}],[56,57.970184,35.273793,{}],[57,57.965863,35.275719,{}],[58,57.966236,35.275716,{}],[59,57.965847,35.273885,{}],[60,57.970049,35.27265,{}],[61,57.970063,35.272243,{}],[62,57.970059,35.2717,{}],[63,57.970058,35.271488,{}],[64,57.970309,35.270901,{}],[65,57.970314,35.270689,{}],[66,57.974715,35.270533,{}],[67,57.969898,35.270349,{}],[68,57.966254,35.27146,{}],[69,57.965907,35.270922,{}],[70,57.96587,35.272791,{}],[71,57.965911,35.26908,{}],[72,57.966123,35.268888,{}],[73,57.965884,35.268198,{}],[74,57.968652,35.268639,{}],[75,57.968811,35.26909,{}],[76,57.969246,35.269586,{}],[77,57.969493,35.269889,{}],[78,57.970068,35.268501,{}],[79,57.970351,35.269134,{}],[80,57.970384,35.267748,{}],[81,57.970383,35.267207,{}],[82,57.968389,35.267212,{}],[83,57.970381,35.266538,{}],[84,57.97038,35.265923,{}],[85,57.970101,35.265896,{}],[86,57.968803,35.264864,{}],[87,57.968626,35.264245,{}],[88,57.967858,35.264457,{}],[89,57.966147,35.264927,{}],[90,57.965404,35.265136,{}],[91,57.965609,35.265522,{}],[92,57.966077,35.265503,{}],[93,57.966089,35.265955,{}],[94,57.966405,35.266208,{}],[95,57.966721,35.266554,{}],[96,57.967075,35.266973,{}],[97,57.964546,35.272812,{}],[98,57.964545,35.272801,{}],[99,57.964488,35.272127,{}],[100,57.964421,35.271484,{}],[101,57.964382,35.270918,{}],[102,57.964329,35.270238,{}],[103,57.964448,35.270232,{}],[104,57.964318,35.268335,{}],[105,57.963059,35.26748,{}],[106,57.963242,35.266877,{}],[107,57.96339,35.266425,{}],[108,57.964057,35.265786,{}],[109,57.962914,35.265494,{}],[110,57.964104,35.265385,{}],[111,57.964097,35.264466,{}],[112,57.980011,35.262398,{}],[113,57.979998,35.262678,{}],[114,57.980064,35.263419,{}],[115,57.980118,35.264049,{}],[116,57.979943,35.261757,{}],[117,57.980371,35.262558,{}],[118,57.97506,35.263091,{}],[119,57.975064,35.263261,{}],[120,57.975062,35.262657,{}],[121,57.974706,35.262592,{}],[122,57.976251,35.262647,{}],[123,57.977246,35.262652,{}],[124,57.975052,35.261904,{}],[125,57.97627,35.261899,{}],[126,57.975061,35.260802,{}],[127,57.979845,35.260691,{}],[128,57.97989,35.261228,{}],[129,57.979799,35.260147,{}],[130,57.979747,35.259596,{}],[131,57.979704,35.259067,{}],[132,57.979671,35.258532,{}],[133,57.979616,35.257997,{}],[134,57.979576,35.257449,{}],[135,57.979321,35.255974,{}],[136,57.97922,35.255209,{}],[137,57.979241,35.255004,{}],[138,57.979218,35.254312,{}],[139,57.979145,35.25347,{}],[140,57.973508,35.264282,{}],[141,57.971658,35.263392,{}],[142,57.97912,35.2529,{}],[143,57.975099,35.255163,{}],[144,57.974816,35.255174,{}],[145,57.97487,35.25367,{}],[146,57.974878,35.252953,{}],[147,57.970545,35.255335,{}],[148,57.97031,35.255344,{}],[149,57.970319,35.254842,{}],[150,57.96966,35.254926,{}],[151,57.970349,35.252808,{}],[152,57.969066,35.253153,{}],[153,57.967746,35.25289,{}],[154,57.96775,35.253144,{}],[155,57.966888,35.253193,{}],[156,57.965844,35.252731,{}],[157,57.961835,35.262552,{}],[158,57.96433,35.258858,{}],[159,57.964228,35.258468,{}],[160,57.961302,35.256831,{}],[161,57.964299,35.256498,{}],[162,57.96432,35.256573,{}],[163,57.96118,35.255516,{}],[164,57.964219,35.253715,{}],[165,57.961034,35.253748,{}],[166,57.960371,35.253758,{}],[167,57.959722,35.253807,{}],[168,57.958793,35.253819,{}],[169,57.982138,35.251327,{}],[170,57.978998,35.251458,{}],[171,57.979373,35.251368,{}],[172,57.979031,35.252056,{}],[173,57.979343,35.250777,{}],[174,57.97684,35.251484,{}],[175,57.975137,35.251129,{}],[176,57.975113,35.250472,{}],[177,57.975099,35.249857,{}],[178,57.975074,35.249093,{}],[179,57.975035,35.248436,{}],[180,57.974684,35.248452,{}],[181,57.97468,35.248335,{}],[182,57.975023,35.24771,{}],[183,57.975014,35.246991,{}],[184,57.979094,35.247589,{}],[185,57.979118,35.2478,{}],[186,57.978689,35.248338,{}],[187,57.97907,35.247238,{}],[188,57.979023,35.246674,{}],[189,57.978983,35.246188,{}],[190,57.974991,35.246281,{}],[191,57.97498,35.245604,{}],[192,57.970385,35.251593,{}],[193,57.970282,35.251559,{}],[194,57.970303,35.250286,{}],[195,57.966712,35.251629,{}],[196,57.967367,35.251608,{}],[197,57.968025,35.251593,{}],[198,57.96602,35.2512,{}],[199,57.965508,35.251661,{}],[200,57.966006,35.250402,{}],[201,57.965827,35.250228,{}],[202,57.96599,35.249146,{}],[203,57.967528,35.248602,{}],[204,57.970204,35.248542,{}],[205,57.974885,35.252373,{}],[206,57.970441,35.26263,{}],[207,57.9702,35.262512,{}],[208,57.970199,35.262652,{}],[209,57.972847,35.269056,{}],[210,57.972639,35.268472,{}],[211,57.972647,35.265919,{}],[212,57.970207,35.262017,{}],[213,57.96622,35.262562,{}],[214,57.965753,35.262575,{}],[215,57.966028,35.262847,{}],[216,57.966028,35.262856,{}],[217,57.965934,35.262979,{}],[218,57.965941,35.261741,{}],[219,57.965936,35.264123,{}],[220,57.96602,35.260041,{}],[221,57.966411,35.259746,{}],[222,57.967833,35.259186,{}],[223,57.965907,35.258801,{}],[224,57.966015,35.258035,{}],[225,57.968405,35.25795,{}],[226,57.967028,35.255965,{}],[227,57.966235,35.256076,{}],[228,57.965911,35.256102,{}],[229,57.966045,35.25565,{}],[230,57.965902,35.255288,{}],[231,57.970271,35.257724,{}],[232,57.965779,35.245729,{}],[233,57.96387,35.25158,{}],[234,57.963785,35.251572,{}],[235,57.963632,35.250543,{}],[236,57.96361,35.249834,{}],[237,57.960692,35.251216,{}],[238,57.960931,35.251628,{}],[239,57.959923,35.251649,{}],[240,57.958594,35.251844,{}],[241,57.957693,35.251674,{}],[242,57.957738,35.250901,{}],[243,57.963584,35.249236,{}],[244,57.963577,35.248605,{}],[245,57.963788,35.248629,{}],[246,57.963779,35.248492,{}],[247,57.963512,35.247363,{}],[248,57.963568,35.246808,{}],[249,57.963554,35.246265,{}],[250,57.963544,35.245927,{}],[251,57.973193,35.265917,{}],[252,57.974673,35.26901,{}],[253,57.965999,35.251901,{}],[254,57.965831,35.251903,{}],[255,57.980188,35.264637,{}],[256,57.976174,35.272601,{}],[257,57.980318,35.261915,{}],[258,57.96676,35.254068,{}],[259,57.966027,35.262624,{}],[260,57.974723,35.269421,{}],[261,57.965893,35.254765,{}],[262,57.974719,35.270017,{}],[263,57.989411,35.243154,{}],[264,57.990175,35.249955,{}],[265,58.011742,35.243826,{}],[266,58.011677,35.248637,{}],[267,58.011709,35.250057,{}],[268,58.002974,35.251229,{}],[269,57.996622,35.252293,{}],[270,57.995994,35.252145,{}],[271,57.990234,35.251172,{}],[272,57.990203,35.250469,{}],[273,57.995397,35.250367,{}],[274,57.984464,35.251264,{}],[275,57.979894,35.281735,{}],[276,57.980068,35.28173,{}],[277,58.034514,35.253938,{}],[278,58.030552,35.251111,{}],[279,58.034514,35.253938,{"dimension":"1.5*1.5","height":"1.79999995231628","diameter":"20","wall_mater":"آجر ماشینی بابندکشی","roof_type":"دال بتنی","floor_mate":"شن","cap_lid":"C250","gate_mater":"بتنی","gate_shape":"دایره ای","situation":"درمدار","position":"سایر","ground_mat":"خاکی","implementa":"پیمانی","contractor":"شرکت اقلیم سبز طوس","consultant":"شرکت باران نمود پارس","supervisor":"مهندس پیمان موذن","contract_n":"01/1/11/17937","contract_d":"14010118","installati":"1401","operation_":"1403","data_colle":"نقشه برداری","remarks":"دریچه بتنی"}],[280,58.033799,35.251056,{"dimension":"4*2.5","height":"2","diameter":"20","wall_mater":"بتن درجا","roof_type":"دال بتنی","floor_mate":"شن","cap_lid":"C250","gate_mater":"بتنی","gate_shape":"دایره ای","situation":"درمدار","position":"سایر","ground_mat":"خاکی","implementa":"پیمانی","contractor":"شرکت اقلیم سبز طوس","consultant":"شرکت باران نمود پارس","supervisor":"مهندس پیمان موذن","contract_n":"01/1/11/17937","contract_d":"14010118","installati":"1401","operation_":"1403","data_colle":"نقشه برداری","remarks":"دریچه بتنی"}],[281,58.030552,35.251111,{"dimension":"1.5*1.5","height":"2","diameter":"20","wall_mater":"بتن درجا","roof_type":"دال بتنی","floor_mate":"شن","cap_lid":"C250","gate_mater":"بتنی","gate_shape":"دایره ای","situation":"درمدار","position":"سایر","ground_mat":"خاکی","implementa":"پیمانی","contractor":"شرکت اقلیم سبز طوس","consultant":"شرکت باران نمود پارس","supervisor":"مهندس پیمان موذن","contract_n":"01/1/11/17937","contract_d":"14010118","installati":"1401","operation_":"1403","data_colle":"نقشه برداری","remarks":"دریچه بتنی"}],[282,58.023161,35.251228,{"dimension":"2.2*2.2","height":"2","diameter":"20","wall_mater":"بتن درجا","roof_type":"دال بتنی","floor_mate":"شن","cap_lid":"C250","gate_mater":"بتنی","gate_shape":"دایره ای","situation":"درمدار","position":"سایر","ground_mat":"خاکی","implementa":"پیمانی","contractor":"شرکت اقلیم سبز طوس","consultant":"شرکت باران نمود پارس","supervisor":"مهندس پیمان موذن","contract_n":"01/1/11/17937","contract_d":"14010118","installati":"1401","operation_":"1403","data_colle":"نقشه برداری","remarks":"دریچه بتنی"}],[283,58.02299,35.251232,{"dimension":"2.7*1.7","height":"2","diameter":"20","wall_mater":"آجر ماشینی بابندکشی","roof_type":"دال بتنی","floor_mate":"شن","cap_lid":"C250","gate_mater":"بتنی","gate_shape":"دایره ای","situation":"درمدار","position":"سایر","ground_mat":"خاکی","implementa":"پیمانی","contractor":"پیمانکار قدیم","consultant":"ندارد","supervisor":"ندارد","contract_n":"ندارد","contract_d":"1395","installati":"1395","operation_":"1396","data_colle":"نقشه برداری","remarks":"حوضچه موجود بوده ، توسط پیمانکار چاه شماره 6 ازیک سمت تخریب و با افزایش عرض مجدد مرمت و بهسازی گردیده است"}],[284,57.96532,35.275944,{}]];
+const FG=[['مشخصات فنی',[['dimension','ابعاد داخلی (متر)','t'],['height','ارتفاع (متر)','n'],['diameter','قطر (میلی‌متر)','n'],['wall_mater','جنس دیوار','t',['بتن درجا','آجر ماشینی بابندکشی','بلوک بتنی']],['roof_type','نوع سقف','t',['دال بتنی','فلزی']],['floor_mate','جنس کف','t',['شن','بتن','خاک']],['cap_lid','کلاس درپوش','t',['C250','B125','D400','A15']],['gate_mater','جنس دریچه','t',['بتنی','چدنی','فلزی']],['gate_shape','شکل دریچه','t',['دایره ای','مربعی','مستطیلی']]]],
+['وضعیت و محل',[['situation','وضعیت','t',['درمدار','خارج از مدار','مدفون','تخریب‌شده']],['position','موقعیت','t',['خیابان','پیاده‌رو','زمین','سایر']],['ground_mat','جنس سطح زمین','t',['خاکی','آسفالت','بتنی','سنگفرش']],['implementa','نحوه اجرا','t',['پیمانی','امانی']]]],
+['قرارداد و اجرا',[['contractor','پیمانکار','t'],['consultant','مشاور','t'],['supervisor','ناظر','t'],['contract_n','شماره قرارداد','t'],['contract_d','تاریخ قرارداد','t'],['installati','سال نصب','n'],['operation_','سال بهره‌برداری','n'],['data_colle','روش برداشت','t',['نقشه برداری','بازدید میدانی','کارفرما']]]]];
+const KEYS=FG.flatMap(g=>g[1].map(f=>f[0])),LS='bardaskan_valves_v1';
+const ST={ok:'تأیید شده',part:'نیاز به تکمیل/بازبینی',miss:'در محل وجود ندارد',new:'بازدید نشده',del:'حذف شده'};
+let S={edits:{},added:[]},flt='all',q='',sortNear=false,me=null,cur=null;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
+const $=s=>document.querySelector(s),fa=n=>Number(n).toLocaleString('fa-IR'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mk=rows=>rows.map(r=>({id:String(r[0]),lon:r[1],lat:r[2],v:r[3]}));let base=mk(S.ds||D);
+const all=()=>base.concat(S.added);
+const byId=id=>all().find(r=>r.id===id);
+const E=id=>S.edits[id]||{};
+const val=(r,k)=>E(r.id)[k]??r.v[k]??'';
+const pos=r=>{const e=E(r.id);return e.lon!=null?[e.lon,e.lat]:[r.lon,r.lat]};
+const filled=r=>KEYS.filter(k=>String(val(r,k)).trim()).length;
+const stat=r=>{const e=E(r.id);if(e._d)return'del';return e._s==='ok'?'ok':e._s==='miss'?'miss':(filled(r)||Object.keys(e).length)?'part':'new'};
+const dist=(a,b)=>{const R=6371e3,t=Math.PI/180,dl=(b[1]-a[1])*t,dn=(b[0]-a[0])*t,x=Math.sin(dl/2)**2+Math.cos(a[1]*t)*Math.cos(b[1]*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+let dup;const mkdup=()=>{dup={};base.forEach(r=>{const k=r.lon+','+r.lat;(dup[k]=dup[k]||[]).push(r.id)})};mkdup();
+let tm;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),1800)}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));$('#sav').textContent='ذخیره شد ✓'}catch(e){$('#sav').textContent='⚠ ذخیره نشد؛ پشتیبان بگیرید'}head()}
+function head(){const c={ok:0,part:0,miss:0,new:0,del:0};all().forEach(r=>c[stat(r)]++);const n=Math.max(1,all().length-c.del);
+ $('#bar').innerHTML=['ok','part','miss'].map(s=>`<i style="width:${c[s]/n*100}%;background:${{ok:'#b9f6ca',part:'#ffd54f',miss:'#ff8a80'}[s]}"></i>`).join('');
+ $('#cnt').textContent=`${fa(c.ok+c.miss)} از ${fa(n)} نقطه بازدید شد`;return c}
+function chips(c){const n=all().length-c.del,L=[['all','همه',n],['new',ST.new,c.new],['part','بازبینی',c.part],['ok','تأیید',c.ok],['miss','وجود ندارد',c.miss],['del','حذف‌شده',c.del]];
+ $('#chips').innerHTML=L.map(l=>`<button class="chip ${flt==l[0]?'on':''}" data-f="${l[0]}">${l[1]} (${fa(l[2])})</button>`).join('')+`<button class="chip ${sortNear?'on':''}" data-f="near">↕ نزدیک‌ترین</button><button class="chip" data-f="add">＋ نقطه جدید</button>`}
+function vis(){let L=all().filter(r=>(flt=='all'?stat(r)!='del':stat(r)==flt)&&(!q||(r.id+' '+KEYS.map(k=>val(r,k)).join(' ')).includes(q)));
+ if(sortNear&&me)L.sort((a,b)=>dist(me,pos(a))-dist(me,pos(b)));return L}
+function list(){const c=head();chips(c);const L=vis();
+ $('#list').innerHTML=L.length?L.map(r=>{const s=stat(r),d=me?dist(me,pos(r)):null,f=filled(r);
+ return`<div class="row s-${s}" data-id="${r.id}"><span class="dot"></span><div class="sp"><b>${r.id[0]=='N'?'جدید '+r.id:'FID '+r.id}</b><small>${val(r,'dimension')?esc(val(r,'dimension'))+' · ':''}${fa(f)} از ${fa(KEYS.length)} فیلد پر است</small></div>${d!=null?`<small>${d<1000?fa(Math.round(d))+' م':fa((d/1000).toFixed(1))+' کم'}</small>`:''}<span class="tag">${ST[s]}</span></div>`}).join(''):'<p class="pad">موردی یافت نشد.</p>';
+ if(cur)draw()}
+function openR(id){cur=id;const r=byId(id),e=E(id),p=pos(r),isN=id[0]=='N',dp=dup[r.lon+','+r.lat];
+ const fld=f=>{const[k,l,t,o]=f,v=val(r,k),ch=e[k]!=null&&String(e[k])!==String(r.v[k]??''),em=!String(v).trim();
+ return`<label>${l}${ch?' · <b>اصلاح شد</b>':''}</label><input data-k="${k}" ${t=='n'?'inputmode="decimal"':''} value="${esc(v)}" ${o?`list="l-${k}"`:''} class="${ch?'chg':em?'empty':''}">${o?`<datalist id="l-${k}">${o.map(x=>`<option>${esc(x)}`).join('')}</datalist>`:''}`};
+ $('#sheet').innerHTML=`<div class="sh"><button class="btn" id="cl">✕</button><h2>${isN?'نقطه جدید '+id:'FID '+id} <span class="tag s-${stat(r)}" id="stg">${ST[stat(r)]}</span></h2><button class="btn" id="pv">›</button><button class="btn" id="nx">‹</button></div>
+ <div class="body">${dp&&dp.length>1?`<div class="warn">⚠ مختصات این نقطه با FID ${dp.filter(x=>x!=id).join('، ')} یکسان است؛ یکی از آن‌ها جابه‌جا یا تکراری است.</div>`:''}
+ <div class="card"><h4>موقعیت</h4><div id="ps" style="direction:ltr;text-align:right;font-size:13px"></div>
+  <div class="g2" style="margin-top:8px"><button class="btn" id="setg">📍 ثبت موقعیت فعلی من</button><button class="btn" id="rstg">بازگشت به مختصات اصلی</button></div>
+  <a class="btn" style="display:block;text-align:center;margin-top:8px;text-decoration:none" target="_blank" href="https://maps.google.com/?q=${p[1]},${p[0]}">مسیریابی با نقشه گوشی</a></div>
+ ${FG.map(g=>`<div class="card"><h4>${g[0]}</h4>${g[1].map(fld).join('')}</div>`).join('')}
+ <div class="card"><h4>توضیحات</h4><textarea data-k="remarks" rows="3">${esc(val(r,'remarks'))}</textarea></div>
+ ${isN?'':'<button class="btn" id="rst" style="width:100%;margin-bottom:8px">بازنشانی همه تغییرات این نقطه</button>'}${e._d?'<button class="btn p" id="und" style="width:100%">↩ بازیابی این نقطه</button>':'<button class="btn d" id="del" style="width:100%">🗑 حذف این نقطه از فهرست</button>'}</div>
+ <div class="ft"><button class="btn d" id="miss">✖ در محل نیست</button><button class="btn p" id="okb">✔ ثبت و تأیید</button></div>`;
+ $('#sheet').classList.add('on');pinfo()}
+function pinfo(){const r=byId(cur),p=pos(r),e=E(cur),d=me?` · فاصله تا شما ${fa(Math.round(dist(me,p)))} متر`:'';
+ $('#ps').innerHTML=`${p[1].toFixed(6)}, ${p[0].toFixed(6)}${e.lon!=null?` <b style="color:var(--pt)">(اصلاح‌شده، ${fa(Math.round(dist([r.lon,r.lat],p)))} م جابه‌جایی)</b>`:''}<div style="direction:rtl">${d}</div>`;
+ const s=stat(r);$('#stg').className='tag s-'+s;$('#stg').textContent=ST[s]}
+function ed(k,v){const r=byId(cur),e=S.edits[cur]=S.edits[cur]||{};if(String(v)===String(r.v[k]??''))delete e[k];else e[k]=v;if(e._s==='ok'||e._s==='miss'){}if(!Object.keys(e).length)delete S.edits[cur];save()}
+function mark(s){const e=S.edits[cur]=S.edits[cur]||{};e._s=s;e._t=new Date().toISOString();save();toast(s=='ok'?'تأیید شد':'ثبت شد: وجود ندارد');step(1)}
+function step(d){const L=vis(),i=L.findIndex(r=>r.id==cur);const n=L[i+d]||(d>0?null:L[i-1]);if(n)openR(n.id);else{$('#sheet').classList.remove('on');cur=null;list()}}
+$('#sheet').addEventListener('input',x=>{const k=x.target.dataset.k;if(!k)return;ed(k,x.target.value);const r=byId(cur),ch=S.edits[cur]&&S.edits[cur][k]!=null&&String(S.edits[cur][k])!==String(r.v[k]??'');x.target.classList.toggle('chg',ch);x.target.classList.toggle('empty',!ch&&!x.target.value.trim());pinfo()});
+$('#sheet').addEventListener('click',x=>{const i=x.target.id;if(!i)return;const r=byId(cur);
+ if(i=='cl'){$('#sheet').classList.remove('on');cur=null;list()}
+ if(i=='nx')step(1);if(i=='pv')step(-1);
+ if(i=='okb')mark('ok');if(i=='miss')mark('miss');
+ if(i=='setg'){if(!me)return toast('GPS هنوز موقعیت نگرفته است');const e=S.edits[cur]=S.edits[cur]||{};e.lon=+me[0].toFixed(6);e.lat=+me[1].toFixed(6);save();pinfo();toast('موقعیت ثبت شد')}
+ if(i=='rstg'){const e=S.edits[cur];if(e){delete e.lon;delete e.lat;if(!Object.keys(e).length)delete S.edits[cur]}save();pinfo()}
+ if(i=='rst'&&confirm('همه تغییرات این نقطه پاک شود؟')){delete S.edits[cur];save();openR(cur)}
+ if(i=='del'&&confirm('این نقطه حذف شود؟')){if(cur[0]=='N'){S.added=S.added.filter(a=>a.id!=cur);delete S.edits[cur]}else{(S.edits[cur]=S.edits[cur]||{})._d=1}save();$('#sheet').classList.remove('on');cur=null;list();toast('حذف شد؛ از فیلتر «حذف‌شده» قابل بازیابی است')}
+ if(i=='und'){delete S.edits[cur]._d;if(!Object.keys(S.edits[cur]).length)delete S.edits[cur];save();openR(cur)}});
+$('#chips').onclick=x=>{const f=x.target.dataset.f;if(!f)return;
+ if(f=='near'){if(!me)return toast('ابتدا GPS را فعال کنید (اجازه دسترسی به موقعیت)');sortNear=!sortNear}
+ else if(f=='add'){const p=me||(base[0]?[base[0].lon,base[0].lat]:[57.97,35.26]),id='N'+(S.added.length+1+Math.floor(Math.random()*1e4));S.added.push({id,lon:+p[0].toFixed(6),lat:+p[1].toFixed(6),v:{}});save();return openR(id)}
+ else flt=f;list()};
+$('#list').onclick=x=>{const r=x.target.closest('.row');if(r)openR(r.dataset.id)};
+$('#q').oninput=x=>{q=x.target.value.trim();list()};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.pane').forEach(e=>e.classList.remove('on'));b.classList.add('on');$('#p-'+b.dataset.t).classList.add('on');if(b.dataset.t=='map'){fit();draw()}});
+if(navigator.geolocation)navigator.geolocation.watchPosition(p=>{me=[p.coords.longitude,p.coords.latitude];$('#gps').textContent='GPS ±'+fa(Math.round(p.coords.accuracy))+' م';$('#gps').style.color='#b9f6ca';if(cur)pinfo();if($('#p-map').classList.contains('on'))draw()},()=>{$('#gps').textContent='GPS: ناموجود'},{enableHighAccuracy:true,maximumAge:5000});
+// ---- map
+const cv=$('#cv'),cx=cv.getContext('2d');let V={x:0,y:0,k:1},W=1,H=1;
+const wx=lo=>(lo+180)/360,wy=la=>{const r=la*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2};
+const P=(lo,la)=>[wx(lo)*V.k+V.x,wy(la)*V.k+V.y];
+const live=()=>all().filter(r=>stat(r)!='del');
+function size(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function fit(){size();const A=live();if(!A.length)return;const ps=A.map(pos),xs=ps.map(p=>wx(p[0])),ys=ps.map(p=>wy(p[1])),mx=Math.min(...xs),Mx=Math.max(...xs),my=Math.min(...ys),My=Math.max(...ys);
+ V.k=Math.min(Math.min(W/((Mx-mx)||1e-6),H/((My-my)||1e-6))*.88,256*2**18);V.x=W/2-(mx+Mx)/2*V.k;V.y=H/2-(my+My)/2*V.k}
+const COL={ok:'#2e7d32',part:'#d98a00',miss:'#c0392b',new:'#8a9399',del:'#555'};
+const TL={streets:['https://tile.openstreetmap.org/{z}/{x}/{y}.png','© OpenStreetMap'],sat:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}','© Esri']};
+let layer='streets';const IM={};
+function tiles(){const T=TL[layer];if(!T)return;const z=Math.max(2,Math.min(19,Math.round(Math.log2(V.k/256)))),n=2**z,ts=V.k/n;
+ for(let x=Math.floor(-V.x/ts);x<=Math.floor((W-V.x)/ts);x++)for(let y=Math.floor(-V.y/ts);y<=Math.floor((H-V.y)/ts);y++){if(x<0||y<0||x>=n||y>=n)continue;
+  const u=T[0].replace('{z}',z).replace('{x}',x).replace('{y}',y);let im=IM[u];if(!im){im=IM[u]=new Image();im.crossOrigin='anonymous';im.onload=draw;im.src=u}
+  if(im.complete&&im.naturalWidth)cx.drawImage(im,x*ts+V.x,y*ts+V.y,ts+.6,ts+.6)}
+ cx.fillStyle='rgba(255,255,255,.8)';cx.fillRect(0,H-16,110,16);cx.fillStyle='#333';cx.font='10px sans-serif';cx.fillText(T[1],4,H-4)}
+function draw(){if(!W||!$('#p-map').classList.contains('on'))return;cx.clearRect(0,0,W,H);tiles();
+ live().forEach(r=>{const p=pos(r),[x,y]=P(p[0],p[1]);if(x<-20||y<-20||x>W+20||y>H+20)return;const s=r.id==cur;cx.beginPath();cx.arc(x,y,s?10:6,0,7);cx.fillStyle=COL[stat(r)];cx.fill();cx.lineWidth=s?3:1.5;cx.strokeStyle=s?'#0a58ca':'#fff';cx.stroke();
+  if(V.k>256*2**16){cx.font='bold 11px sans-serif';cx.lineWidth=3;cx.strokeStyle='#fff';cx.strokeText(r.id,x+9,y-7);cx.fillStyle='#111';cx.fillText(r.id,x+9,y-7)}});
+ if(me){const[x,y]=P(me[0],me[1]);cx.beginPath();cx.arc(x,y,16,0,7);cx.fillStyle='rgba(10,88,202,.22)';cx.fill();cx.beginPath();cx.arc(x,y,6,0,7);cx.fillStyle='#0a58ca';cx.fill();cx.strokeStyle='#fff';cx.lineWidth=2;cx.stroke()}}
+function zoomAt(p,f){V.x=p[0]-(p[0]-V.x)*f;V.y=p[1]-(p[1]-V.y)*f;V.k*=f}
+const ptr=new Map();let pd=0,mv=0;const rel=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+const pdist=()=>{const a=[...ptr.values()];return a.length==2?Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]):0};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,rel(e));mv=0;pd=pdist()};
+cv.onpointermove=e=>{if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId),n=rel(e);ptr.set(e.pointerId,n);
+ if(ptr.size==1){V.x+=n[0]-o[0];V.y+=n[1]-o[1];mv+=Math.abs(n[0]-o[0])+Math.abs(n[1]-o[1])}
+ else if(ptr.size==2){const d=pdist(),a=[...ptr.values()];if(pd)zoomAt([(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2],d/pd);pd=d;mv+=99}draw()};
+cv.onpointerup=e=>{if(ptr.size==1&&mv<8){const t=rel(e);let b=null,bd=26;live().forEach(r=>{const p=pos(r),q=P(p[0],p[1]),d=Math.hypot(q[0]-t[0],q[1]-t[1]);if(d<bd){bd=d;b=r}});if(b)openR(b.id)}ptr.delete(e.pointerId);pd=0};
+cv.onpointercancel=e=>{ptr.delete(e.pointerId);pd=0};
+cv.onwheel=e=>{e.preventDefault();zoomAt(rel(e),e.deltaY<0?1.25:.8);draw()};
+$('#zi').onclick=()=>{zoomAt([W/2,H/2],1.5);draw()};$('#zo').onclick=()=>{zoomAt([W/2,H/2],.67);draw()};$('#zf').onclick=()=>{fit();draw()};
+$('#zm').onclick=()=>{if(!me)return toast('GPS هنوز موقعیت نگرفته است');V.k=Math.max(V.k,256*2**17);V.x=W/2-wx(me[0])*V.k;V.y=H/2-wy(me[1])*V.k;draw()};
+$('#zl').onclick=()=>{layer=layer=='streets'?'sat':layer=='sat'?'off':'streets';toast({streets:'نقشه خیابان',sat:'تصویر ماهواره‌ای',off:'فقط نقطه‌ها (بدون اینترنت)'}[layer]);draw()};
+$('#lg').innerHTML=Object.keys(ST).filter(s=>s!='del').map(s=>`<div class="s-${s}"><i></i>${ST[s]}</div>`).join('');
+addEventListener('resize',()=>{if($('#p-map').classList.contains('on')){size();draw()}});
+// ---- export
+const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+function dl(name,txt,type){const a=()=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([txt],{type}));l.download=name;document.body.appendChild(l);l.click();l.remove();toast('فایل آماده شد')};
+ try{const f=new File([txt],name,{type});if(iOS&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(e=>{if(e.name!='AbortError')a()});return}}catch(e){}a()}
+const stamp=()=>new Date().toISOString().slice(0,10);
+function rowsOut(){return all().filter(r=>stat(r)!='del').map(r=>{const p=pos(r),e=E(r.id),o={id:r.id,lon:p[0],lat:p[1],coord_corrected:e.lon!=null?1:0};KEYS.forEach(k=>o[k]=val(r,k));o.remarks=val(r,'remarks');o.status=ST[stat(r)];o.visit_time=e._t||'';o.is_new=r.id[0]=='N'?1:0;return o})}
+$('#xcsv').onclick=()=>{const R=rowsOut(),h=Object.keys(R[0]);dl(`valve_room_box_${stamp()}.csv`,'\ufeff'+[h.join(',')].concat(R.map(o=>h.map(k=>'"'+String(o[k]).replace(/"/g,'""')+'"').join(','))).join('\r\n'),'text/csv;charset=utf-8')};
+$('#xgeo').onclick=()=>dl(`valve_room_box_${stamp()}.geojson`,JSON.stringify({type:'FeatureCollection',features:rowsOut().map(o=>({type:'Feature',geometry:{type:'Point',coordinates:[o.lon,o.lat]},properties:o}))}),'application/json');
+$('#xbak').onclick=()=>dl(`backup_${stamp()}.json`,JSON.stringify(S),'application/json');
+$('#imp').onchange=x=>{const f=x.target.files[0];if(!f)return;f.text().then(t=>{try{const b=JSON.parse(t);Object.assign(S.edits,b.edits||{});(b.added||[]).forEach(a=>{if(!S.added.find(z=>z.id==a.id))S.added.push(a)});save();list();toast('ادغام شد')}catch(e){toast('فایل نامعتبر است')}})};
+$('#clr').onclick=()=>{if(confirm('همه تغییرات این دستگاه پاک شود؟ (ابتدا پشتیبان بگیرید)')){S={edits:{},added:[],ds:S.ds};save();list()}};
+// ---- import / data file
+const HM={lon:['point_x','lon','lng','long','longitude','x','طول'],lat:['point_y','lat','latitude','y','عرض'],id:['fid','id','objectid','شماره']};
+const VK=KEYS.concat('remarks');
+function csv(t){t=t.replace(/^\ufeff/,'');const R=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','||ch==';'||ch=='\t'){r.push(c);c=''}else if(ch=='\n'){r.push(c);R.push(r);r=[];c=''}else if(ch!='\r')c+=ch}
+ if(c||r.length){r.push(c);R.push(r)}const h=R.shift().map(s=>s.trim());return R.filter(a=>a.some(z=>z.trim())).map(a=>Object.fromEntries(h.map((k,i)=>[k,(a[i]||'').trim()])))}
+function lib(){return new Promise((ok,no)=>{if(window.XLSX)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=()=>no(new Error('برای خواندن Excel اینترنت لازم است؛ فایل را به CSV ذخیره کنید'));document.head.appendChild(s)})}
+function ingest(rows,used){const out=[];rows.forEach((o,i)=>{const L={};Object.keys(o).forEach(k=>L[String(k).trim().toLowerCase()]=o[k]);const g=a=>{for(const n of a)if(L[n]!==undefined&&String(L[n]).trim()!=='')return L[n]};
+ const lon=parseFloat(g(HM.lon)),lat=parseFloat(g(HM.lat));if(!(Math.abs(lon)<=180&&Math.abs(lat)<=90)||isNaN(lon)||isNaN(lat))return;
+ let id=String(g(HM.id)??'i'+(i+1)).trim(),b=id,n=1;while(used.has(id))id=b+'_'+(++n);used.add(id);
+ const v={};VK.forEach(k=>{const x=L[k.toLowerCase()];if(x!==undefined&&String(x).trim()!==''&&String(x).trim()!=='0')v[k]=String(x).trim()});out.push([id,+lon.toFixed(6),+lat.toFixed(6),v])});return out}
+$('#nf').onchange=async x=>{const f=x.target.files[0];if(!f)return;const n=f.name.toLowerCase(),rep=$('#mode').value=='replace';
+ if(rep&&!confirm('نقاط و تغییرات فعلی حذف می‌شود. ابتدا پشتیبان گرفته‌اید؟'))return x.target.value='';
+ try{let rows;if(n.endsWith('.json'))rows=JSON.parse(await f.text());else if(n.endsWith('.csv')||n.endsWith('.txt'))rows=csv(await f.text());
+  else{await lib();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''})}
+  const cur0=rep?[]:(S.ds||D),used=new Set(rep?[]:all().map(r=>r.id)),out=ingest(rows,used);
+  if(!out.length)return toast('ستون‌های طول و عرض جغرافیایی (POINT_X / POINT_Y) پیدا نشد');
+  S.ds=cur0.concat(out);if(rep){S.edits={};S.added=[]}base=mk(S.ds);mkdup();save();list();toast(fa(out.length)+' نقطه وارد شد')}
+ catch(e){toast('خطا: '+e.message)}x.target.value=''};
+$('#wipe').onclick=()=>{if(confirm('همه نقاط، تغییرات و نقاط جدید حذف شود؟ (ابتدا پشتیبان بگیرید)')){S={edits:{},added:[],ds:[]};base=[];mkdup();save();list();toast('همه نقاط حذف شد')}};
+$('#rsd').onclick=()=>{if(confirm('فایل اولیه برگردانده و تغییرات فعلی پاک شود؟')){S={edits:{},added:[]};base=mk(D);mkdup();save();list()}};
+// ---- PDF report (print)
+const LB=Object.fromEntries(FG.flatMap(g=>g[1].map(f=>[f[0],f[1]])));
+function snap(){const A=live();if(!A.length)return'';const c=document.createElement('canvas');c.width=1000;c.height=480;const x=c.getContext('2d');x.fillStyle='#f3f2ee';x.fillRect(0,0,1000,480);
+ const ps=A.map(pos),X=ps.map(p=>wx(p[0])),Y=ps.map(p=>wy(p[1])),mx=Math.min(...X),Mx=Math.max(...X),my=Math.min(...Y),My=Math.max(...Y),k=Math.min(920/((Mx-mx)||1e-6),400/((My-my)||1e-6)),ox=(1000-(Mx-mx)*k)/2,oy=(480-(My-my)*k)/2;
+ A.forEach((r,i)=>{x.beginPath();x.arc(ox+(X[i]-mx)*k,oy+(Y[i]-my)*k,6,0,7);x.fillStyle=COL[stat(r)];x.fill();x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke()});return c.toDataURL()}
+function report(){const A=live(),c=head(),ty=$('#rt').value,d=new Date().toLocaleDateString('fa-IR'),cl=(r,k)=>esc(val(r,k)||'—');
+ let h=`<div class="pg"><h1>گزارش بازدید میدانی حوضچه شیرآلات – بردسکن</h1><p class="meta">تاریخ گزارش: ${d} · تعداد نقاط: ${fa(A.length)}</p><div class="kp">${['ok','part','miss','new'].map(s=>`<div class="s-${s}"><b>${fa(c[s])}</b>${ST[s]}</div>`).join('')}</div>${A.length?`<img class="mp" src="${snap()}">`:''}</div>`;
+ if(ty!='card')h+=`<table class="tb"><thead><tr><th>FID</th><th>وضعیت</th><th>ابعاد</th><th>ارتفاع</th><th>جنس دیوار</th><th>درپوش</th><th>پیمانکار</th><th>سال نصب</th><th>مختصات</th><th>توضیحات</th></tr></thead><tbody>${A.map(r=>{const p=pos(r);return`<tr class="s-${stat(r)}"><td>${r.id}</td><td><span class="tag">${ST[stat(r)]}</span></td><td>${cl(r,'dimension')}</td><td>${cl(r,'height')}</td><td>${cl(r,'wall_mater')}</td><td>${cl(r,'cap_lid')}</td><td>${cl(r,'contractor')}</td><td>${cl(r,'installati')}</td><td dir="ltr">${p[1].toFixed(5)}, ${p[0].toFixed(5)}</td><td>${cl(r,'remarks')}</td></tr>`}).join('')}</tbody></table>`;
+ if(ty!='tbl')h+=A.filter(r=>stat(r)!='new').map(r=>{const p=pos(r),e=E(r.id);return`<div class="cd s-${stat(r)}"><h2>${r.id[0]=='N'?'نقطه جدید ':'FID '}${r.id} <span class="tag">${ST[stat(r)]}</span></h2><div class="gr">${KEYS.map(k=>`<div><small>${LB[k]}</small><b>${cl(r,k)}</b></div>`).join('')}<div><small>مختصات</small><b dir="ltr">${p[1].toFixed(6)}, ${p[0].toFixed(6)}</b></div><div><small>زمان بازدید</small><b>${e._t?new Date(e._t).toLocaleString('fa-IR'):'—'}</b></div></div><p>توضیحات: ${cl(r,'remarks')}</p></div>`}).join('');
+ $('#rpt').innerHTML=h;setTimeout(()=>print(),200)}
+$('#xpdf').onclick=report;
+list();
+</script></body></html>
